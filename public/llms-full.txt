@@ -1,58 +1,32 @@
-# Code Savan — full reference
+# Codesavan: full summary
 
-> Code Savan (@Codesavan) is a freelance web designer and full-stack developer
-> based in Abuja, Nigeria, available worldwide.
+Oseji Marvellous, known online as Codesavan, is a full stack engineer with six years of experience. He designs and builds web apps, mobile apps and native Mac software, for clients and for his own products. He is open to full-time remote roles, contracts and collaborations.
 
-## Contact
+Contact: iamcodesavan@gmail.com, phone +234 903 555 0895, WhatsApp +234 904 614 3330.
+Profiles: https://github.com/code-savan and https://www.linkedin.com/in/codesavan007
 
-- Phone: +(234) 90 4614 3330
-- Email: codesavan@proton.me (contact form replies within 24 hours)
-- X: https://x.com/codesavan
-- Instagram: https://instagram.com/codesavan
-- LinkedIn: https://linkedin.com/in/codesavan007
+## Selected work
 
-## Track record
+- Veylit (2026): a free, open-source Dynamic Island for the Mac, written in Swift. Includes now playing, focus, a file tray, sending files to Windows PCs over Microsoft's Nearby Sharing protocol, signed auto-updates and a Homebrew cask. https://www.tryveylit.com
+- Morrnaire (2026): the website of the web studio he founded, rebuilt in Next.js with GSAP, Lenis and Three.js; mobile performance score raised from 33 to 97. https://www.morrnaire.com.ng
+- AjoPay (in development): fintech mobile app for group savings circles, built with React Native, Expo, Express, Stripe and Supabase. Not public yet.
+- SwiftVult (2026): wallet platform for OTPs, virtual numbers and virtual cards, built with Next.js, Clerk, Supabase and Stripe. https://www.swiftvult.com
+- Redline (2026): real-time 3D car configurator built with Three.js and React Three Fiber.
+- Instant LeadLabs (2026): AI chat assistant that answers website leads in about a second, running on edge functions. Demo: https://demo.instantleadlabs.com
 
-- 6+ years of experience in design and development.
-- 95% client satisfaction rate.
-- 20 clients served; 20+ customers.
+## Other projects
 
-## Career history
+G-Filled Group, Shakara Beauty Lounge (Paystack checkout), Isoh Legal Consultants, Collins Onyeaji Foundation, BAUC International, Cold Caller CRM (Twilio Voice), Stream (video meetings) and Open WA (WhatsApp automation API).
 
-- Web/IT Executive at BritishAUC, 2024 to present.
-- No-Code Developer at ICIR, 2021 to 2023.
-- Full-Stack Developer at KSolutions, 2014 to 2021.
+## Skills
 
-## Services
+TypeScript, JavaScript, Swift, React, Next.js, Tailwind CSS, Framer Motion, GSAP, Three.js, Node.js, Express, tRPC, PostgreSQL, Supabase, Firebase, Convex, MongoDB, Docker, Vercel, React Native, Expo, SwiftUI, AppKit, Stripe, Paystack, Twilio, OpenAI, Gemini, Groq and the Vercel AI SDK.
 
-- Web Design: visually appealing, user-friendly designs that reflect the client's brand, from wireframes to final prototypes.
-- Web Development: functional no-code and full-stack websites that are easy to manage and optimized for performance across devices.
-- Brand Identity: cohesive visual branding including logos, color palettes, and typography.
-- UX/UI Design: intuitive interfaces and seamless experiences to improve engagement and usability.
-- Consultation Services: expert advice and actionable insights for planning and executing design projects.
+## Experience
 
-## Project timelines
+- Web and IT developer, British AUC, 2024 to now
+- Founder and lead engineer, Morrnaire, 2023 to now
+- No-code developer, ICIR, 2023 to 2024
+- Freelance full stack developer, 2018 to now
 
-- A typical website takes 2-4 weeks; larger projects may take 6-8 weeks.
-- A detailed timeline is provided during the initial consultation.
-- Revision rounds are included in every project until the client is satisfied.
-
-## Tools
-
-- Figma, Adobe Creative Suite, React, Next.js, Tailwind CSS (plus GSAP, TypeScript, Three.js, Redux, and Web3.js on individual projects).
-
-## Portfolio (6 projects)
-
-- BeautyRX (2025): skincare and wellness client site. https://www.codesavan.com/projects/beautyrx
-- ZenClean (2023): house cleaning agency site. https://www.codesavan.com/projects/zenclean
-- Hospitalia (2023): healthcare agency site. https://www.codesavan.com/projects/hospitalia
-- GenoLab (2024): research agency site. https://www.codesavan.com/projects/genolab
-- Dream IT (2024): multi-purpose theme site. https://www.codesavan.com/projects/dreamit
-- Marzive (2024): Web3 startup site. https://www.codesavan.com/projects/marzive
-
-## Detailed references
-
-- https://www.codesavan.com/llm-content/services.md
-- https://www.codesavan.com/llm-content/about.md
-- https://www.codesavan.com/llm-content/projects.md
-- https://www.codesavan.com/llm-content/faq.md
+Education: BSc Computer Science. Certificate: Codecademy Full Stack Developer.

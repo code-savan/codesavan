@@ -8,9 +8,8 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: '*',
         allow: '/',
-        // /api/ is the only live match; the rest are legacy/defensive
-        // entries so auth, admin, or account paths are never indexed
-        // if they are ever reintroduced.
+        // Defensive entries so auth, admin, or account paths are never
+        // indexed if they are ever reintroduced.
         disallow: ['/api/', '/admin/', '/dashboard/', '/login/', '/signup/'],
       },
       // AI answer-engine crawlers: explicitly allowed per owner decision

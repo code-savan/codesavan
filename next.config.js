@@ -3,14 +3,14 @@ const nextConfig = {
   eslint: {
     ignoreDuringBuilds: true,
   },
-  typescript: {
-    // !! WARN !!
-    // Dangerously allow production builds to successfully complete even if
-    // your project has type errors.
-    // !! WARN !!
-    ignoreBuildErrors: true,
-  },
   images: { unoptimized: true },
+  async redirects() {
+    // The old /projects pages were replaced by the work section on the home page.
+    return [
+      { source: '/projects', destination: '/#work', permanent: true },
+      { source: '/projects/:slug*', destination: '/#work', permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

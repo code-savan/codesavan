@@ -10,13 +10,13 @@ Profiles: https://github.com/code-savan and https://www.linkedin.com/in/codesava
 - Veylit (2026): a free, open-source Dynamic Island for the Mac, written in Swift. Includes now playing, focus, a file tray, sending files to Windows PCs over Microsoft's Nearby Sharing protocol, signed auto-updates and a Homebrew cask. https://www.tryveylit.com
 - Morrnaire (2026): the website of the web studio he founded, rebuilt in Next.js with GSAP, Lenis and Three.js; mobile performance score raised from 33 to 97. https://www.morrnaire.com.ng
 - AjoPay (in development): fintech mobile app for group savings circles, built with React Native, Expo, Express, Stripe and Supabase. Not public yet.
-- SwiftVult (2026): wallet platform for OTPs, virtual numbers and virtual cards, built with Next.js, Clerk, Supabase and Stripe. https://www.swiftvult.com
-- Redline (2026): real-time 3D car configurator built with Three.js and React Three Fiber.
+- SwiftVult (2026, in private testing): one Naira wallet for verification numbers, travel eSIMs, gift cards, airtime and bills, built with Next.js, Clerk, Supabase and Paystack. https://www.swiftvult.com
+- Shakara Beauty Lounge (2026): luxury salon website with video service reels, booking, Google reviews and live Paystack checkout. https://www.shakarabeautylounge.com
 - Instant LeadLabs (2026): AI chat assistant that answers website leads in about a second, running on edge functions. Demo: https://demo.instantleadlabs.com
 
 ## Other projects
 
-G-Filled Group, Shakara Beauty Lounge (Paystack checkout), Isoh Legal Consultants, Collins Onyeaji Foundation, BAUC International, Cold Caller CRM (Twilio Voice), Stream (video meetings) and Open WA (WhatsApp automation API).
+G-Filled Group, Redline (3D car configurator), Isoh Legal Consultants, Collins Onyeaji Foundation, BAUC International, Cold Caller CRM (Twilio Voice), Stream (video meetings) and Open WA (WhatsApp automation API).
 
 ## Skills
 

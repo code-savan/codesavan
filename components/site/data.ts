@@ -46,6 +46,9 @@ export type Project = {
   long?: boolean;
   video?: string;
   links: { label: string; href: string }[];
+  /** Card ground and accent, taken from the project's own brand. */
+  tone?: string;
+  accent?: string;
 };
 
 export const veylit: Project = {
@@ -69,6 +72,8 @@ export const veylit: Project = {
 export const featured: Project[] = [
   {
     slug: 'morrnaire',
+    tone: '#10231b',
+    accent: '#d6b27a',
     name: 'Morrnaire',
     kind: 'Studio website and lead tools',
     year: '2026',
@@ -83,6 +88,8 @@ export const featured: Project[] = [
   },
   {
     slug: 'swiftvult',
+    tone: '#14112f',
+    accent: '#ff8a3d',
     name: 'SwiftVult',
     kind: 'Fintech startup',
     year: '2026',
@@ -97,6 +104,8 @@ export const featured: Project[] = [
   },
   {
     slug: 'ajopay',
+    tone: '#0c0d10',
+    accent: '#7fe0a8',
     name: 'AjoPay',
     kind: 'Fintech mobile app',
     year: '2025',
@@ -110,6 +119,8 @@ export const featured: Project[] = [
   },
   {
     slug: 'leadlabs',
+    tone: '#0f1714',
+    accent: '#ff6a45',
     name: 'Instant LeadLabs',
     kind: 'AI product',
     year: '2026',
@@ -127,6 +138,8 @@ export const featured: Project[] = [
   },
   {
     slug: 'shakara',
+    tone: '#2a201a',
+    accent: '#e2bf98',
     name: 'Shakara Beauty Lounge',
     kind: 'Luxury salon website',
     year: '2026',
@@ -141,15 +154,15 @@ export const featured: Project[] = [
   },
 ];
 
-export const more: { name: string; what: string; stack: string; href: string }[] = [
-  { name: 'G-Filled Group', what: 'Property verification and real estate site', stack: 'Next.js', href: 'https://gfilled-group.vercel.app' },
-  { name: 'Redline', what: 'Real-time 3D car configurator', stack: 'Three.js, React Three Fiber', href: 'https://redline-rosy.vercel.app' },
-  { name: 'Isoh Legal Consultants', what: 'Law firm website', stack: 'Next.js', href: 'https://isoh.vercel.app' },
-  { name: 'Collins Onyeaji Foundation', what: 'Education charity site with donations', stack: 'Next.js', href: 'https://www.collinsonyeaji.org' },
-  { name: 'BAUC International', what: 'Real estate site with an admin backend', stack: 'Next.js, Node.js', href: 'https://www.baucinternational.com' },
-  { name: 'Cold Caller CRM', what: 'In-browser calling and lead tracking', stack: 'Next.js, Twilio Voice, PocketBase', href: 'https://github.com/code-savan/coldcaller-crm' },
-  { name: 'Stream', what: 'Video meetings with rooms and screen share', stack: 'Next.js, Stream SDK, Clerk', href: 'https://github.com/code-savan/stream' },
-  { name: 'Open WA', what: 'Self-hosted WhatsApp automation API', stack: 'Express, Docker', href: 'https://github.com/code-savan/open-wa' },
+export const more: { name: string; what: string; stack: string; href: string; thumb?: string; kind: string }[] = [
+  { name: 'G-Filled Group', what: 'Property verification and real estate site', stack: 'Next.js', href: 'https://gfilled-group.vercel.app', thumb: '/reel/gfilled.webp', kind: 'Real estate' },
+  { name: 'Redline', what: 'Real-time 3D car configurator', stack: 'Three.js, React Three Fiber', href: 'https://redline-rosy.vercel.app', thumb: '/reel/redline.webp', kind: '3D web' },
+  { name: 'Isoh Legal Consultants', what: 'Law firm website', stack: 'Next.js', href: 'https://isoh.vercel.app', thumb: '/reel/isoh.webp', kind: 'Law firm' },
+  { name: 'Collins Onyeaji Foundation', what: 'Education charity site with donations', stack: 'Next.js', href: 'https://www.collinsonyeaji.org', thumb: '/reel/collins.webp', kind: 'Charity' },
+  { name: 'BAUC International', what: 'Real estate site with an admin backend', stack: 'Next.js, Node.js', href: 'https://www.baucinternational.com', thumb: '/reel/bauc.webp', kind: 'Real estate' },
+  { name: 'Cold Caller CRM', what: 'In-browser calling and lead tracking', stack: 'Next.js, Twilio Voice, PocketBase', href: 'https://github.com/code-savan/coldcaller-crm', kind: 'Sales tool' },
+  { name: 'Stream', what: 'Video meetings with rooms and screen share', stack: 'Next.js, Stream SDK, Clerk', href: 'https://github.com/code-savan/stream', kind: 'Video app' },
+  { name: 'Open WA', what: 'Self-hosted WhatsApp automation API', stack: 'Express, Docker', href: 'https://github.com/code-savan/open-wa', kind: 'API service' },
 ];
 
 export const capabilities = [

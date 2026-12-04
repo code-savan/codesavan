@@ -245,6 +245,55 @@ export function Motion() {
       }
     }
 
+    // 9. Stacking project cards: as the next card slides up, the one under it settles back
+    const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-stack]'));
+    const stackable = () => window.matchMedia('(min-width: 901px)').matches && !reduce;
+    if (cards.length) {
+      let ticking = false;
+      const update = () => {
+        ticking = false;
+        if (!stackable()) {
+          cards.forEach((c) => {
+            c.style.removeProperty('--settle');
+          });
+          return;
+        }
+        const vh = window.innerHeight;
+        cards.forEach((c, i) => {
+          const next = cards[i + 1];
+          if (!next) return c.style.setProperty('--settle', '0');
+          const top = parseFloat(getComputedStyle(c).top) || 0;
+          const nt = next.getBoundingClientRect().top;
+          const p = Math.min(1, Math.max(0, (vh - nt) / (vh - top)));
+          c.style.setProperty('--settle', p.toFixed(3));
+        });
+      };
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      update();
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      cleanups.push(() => {
+        window.removeEventListener('scroll', onScroll);
+        window.removeEventListener('resize', onScroll);
+      });
+    }
+
+    // 10. Interface loops play only while their tile is on screen
+    const loops = document.querySelectorAll<HTMLElement>('[data-loop]');
+    if (!reduce && loops.length) {
+      const io = new IntersectionObserver(
+        (entries) => entries.forEach((e) => e.target.classList.toggle('play', e.isIntersecting)),
+        { threshold: 0.25 }
+      );
+      loops.forEach((l) => io.observe(l));
+      cleanups.push(() => io.disconnect());
+    }
+
     return () => cleanups.forEach((f) => f());
   }, []);
 

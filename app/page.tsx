@@ -2,7 +2,10 @@ import Image from 'next/image';
 import { Island } from '@/components/site/Island';
 import { Motion } from '@/components/site/Motion';
 import { NotchScene } from '@/components/site/NotchScene';
-import { Reel } from '@/components/site/Reel';
+import { MoreRing } from '@/components/site/MoreRing';
+import { LiveTiles } from '@/components/site/LiveTiles';
+import { Facts } from '@/components/site/Facts';
+import { BriefBuilder } from '@/components/site/BriefBuilder';
 import { HeroName } from '@/components/site/HeroName';
 import { RoleSwap } from '@/components/site/RoleSwap';
 import { LiveStatus } from '@/components/site/LiveStatus';
@@ -10,9 +13,8 @@ import { StackMarquee } from '@/components/site/StackMarquee';
 import { FloatingChat } from '@/components/site/FloatingChat';
 import { AuroraButton, WhatsAppButton } from '@/components/site/Buttons';
 import { CopyText, LocalTime, LoopVideo } from '@/components/site/Bits';
-import { ArrowUpRight, CapIcon, CursorArrow, MailIcon, PhoneIcon, WhatsAppIcon } from '@/components/site/Icons';
+import { ArrowUpRight, CursorArrow, MailIcon, PhoneIcon, WhatsAppIcon } from '@/components/site/Icons';
 import {
-  capabilities,
   featured,
   more,
   site,
@@ -79,7 +81,7 @@ export default function Home() {
       <Motion />
       <FloatingChat />
 
-      <header className="topbar wrap">
+      <header className="topbar wrap" id="top">
         <a href="/" className="wordmark" aria-label="Codesavan, home">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src="/avatar.webp" alt="" width={30} height={30} />
@@ -156,91 +158,48 @@ export default function Home() {
 
         <StackMarquee />
 
-        {/* ---------- Reel ---------- */}
-        <section className="reel-band" aria-label="A reel of my work">
-          <div className="wrap reel-head">
-            <p className="hand">a few things I’ve shipped</p>
-            <p className="reel-count">
-              Web, mobile and Mac <sup>10+</sup>
-            </p>
-          </div>
-          <Reel />
-        </section>
-
-        {/* ---------- Work ---------- */}
+        {/* ---------- Work: stacking cards ---------- */}
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="wrap">
             <div className="section-head">
               <h2 id="work-title" className="section-title">
-                Selected work <sup>06</sup>
+                Selected work <sup>0{featured.length + 1}</sup>
               </h2>
               <p className="section-note">Products I designed, built and shipped, for clients and for myself.</p>
             </div>
-          </div>
-
-          <article className="vbento" aria-labelledby="veylit-title">
-            <div className="wrap vb-grid">
-              <div className="vb-tile vb-video" data-reveal="shot">
-                <LoopVideo src={veylit.video!} poster={veylit.image} label="Veylit product film" />
-              </div>
-              <div className="vb-tile vb-intro">
-                <Badge status={veylit.status} />
-                <h3 id="veylit-title" className="vb-name">
-                  Veylit
-                </h3>
-                <p className="vb-summary">{veylit.summary}</p>
-                <p className="vb-detail">{veylit.detail}</p>
-                <div className="vb-links">
-                  <a className="pill-light" href={veylit.links[0].href} target="_blank" rel="noreferrer">
-                    Get Veylit, it’s free
-                  </a>
-                  <a className="pill-ghost" href={veylit.links[1].href} target="_blank" rel="noreferrer">
-                    Read the Swift source
-                  </a>
-                </div>
-              </div>
-              <div className="vb-tile vb-scene">
-                <p className="vb-label">Try it: pick a live activity</p>
-                <NotchScene />
-              </div>
-              <div className="vb-tile vb-brew">
-                <p className="vb-label">Install with Homebrew</p>
-                <code>{BREW}</code>
-                <CopyText text={BREW} label="Copy command" className="copy-btn copy-dark" />
-              </div>
-              <div className="vb-tile vb-stat">
-                <p className="vb-big">~0%</p>
-                <p className="vb-label">CPU at rest. Native Swift, no Electron.</p>
-              </div>
-              <div className="vb-tile vb-stat vb-stat2">
-                <p className="vb-big">Mac → PC</p>
-                <p className="vb-label">Sends files to Windows over Nearby Sharing.</p>
-              </div>
-            </div>
-          </article>
-
-          <div className="wrap">
-            <ul className="projects">
+            <div className="stack">
               {featured.map((p, i) => (
-                <li key={p.slug} className={`project${i % 2 ? ' flip' : ''}`}>
-                  <Shot p={p} priority={i === 0} />
-                  <div className="project-text">
-                    <Badge status={p.status} />
-                    <h3 className="project-name">{p.name}</h3>
-                    <p className="project-kind">
+                <article
+                  key={p.slug}
+                  className="pcard"
+                  data-stack
+                  style={{ ['--tone' as string]: p.tone, ['--accent' as string]: p.accent, ['--k' as string]: i }}
+                  aria-labelledby={`p-${p.slug}`}
+                >
+                  <div className="pcard-text">
+                    <div className="pcard-top">
+                      <Badge status={p.status} />
+                      <span className="pcard-index">
+                        {String(i + 1).padStart(2, '0')} / {String(featured.length).padStart(2, '0')}
+                      </span>
+                    </div>
+                    <h3 id={`p-${p.slug}`} className="pcard-name">
+                      {p.name}
+                    </h3>
+                    <p className="pcard-kind">
                       {p.kind}, {p.year}
                     </p>
-                    <p className="project-summary">{p.summary}</p>
-                    <p className="project-detail">{p.detail}</p>
-                    <ul className="chips" aria-label="Built with">
+                    <p className="pcard-summary">{p.summary}</p>
+                    <p className="pcard-detail">{p.detail}</p>
+                    <ul className="chips chips-dark" aria-label="Built with">
                       {p.stack.map((s) => (
                         <li key={s}>{s}</li>
                       ))}
                     </ul>
                     {p.links.length > 0 ? (
-                      <p className="project-links">
-                        {p.links.map((l) => (
-                          <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                      <p className="pcard-links">
+                        {p.links.map((l, k) => (
+                          <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className={k === 0 ? 'pl-main' : 'pl-sub'}>
                             {l.label}
                             <ArrowUpRight />
                           </a>
@@ -250,57 +209,94 @@ export default function Home() {
                       <p className="project-soon hand">not public yet, launching soon</p>
                     )}
                   </div>
-                </li>
+                  <Shot p={p} priority={i === 0} />
+                </article>
               ))}
-            </ul>
-
-            <div className="more">
-              <h3 className="more-title">More I’ve built</h3>
-              <ul className="more-list">
-                {more.map((m) => (
-                  <li key={m.name}>
-                    <a href={m.href} target="_blank" rel="noreferrer">
-                      <span className="more-name">{m.name}</span>
-                      <span className="more-what">{m.what}</span>
-                      <span className="more-stack">{m.stack}</span>
-                      <ArrowUpRight />
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="more-note">
-                And a hundred or so more repositories on{' '}
-                <a href={site.github} target="_blank" rel="noreferrer">
-                  GitHub
-                </a>
-                .
-              </p>
             </div>
           </div>
         </section>
 
-        {/* ---------- About ---------- */}
+        {/* ---------- Veylit spotlight ---------- */}
+        <article className="vbento" aria-labelledby="veylit-title">
+          <div className="wrap">
+            <p className="vb-eyebrow hand">and the thing I build for myself</p>
+          </div>
+          <div className="wrap vb-grid">
+            <div className="vb-tile vb-video" data-reveal="shot">
+              <LoopVideo src={veylit.video!} poster={veylit.image} label="Veylit product film" />
+            </div>
+            <div className="vb-tile vb-intro">
+              <Badge status={veylit.status} />
+              <h3 id="veylit-title" className="vb-name">
+                Veylit
+              </h3>
+              <p className="vb-summary">{veylit.summary}</p>
+              <p className="vb-detail">{veylit.detail}</p>
+              <div className="vb-links">
+                <a className="pill-light" href={veylit.links[0].href} target="_blank" rel="noreferrer">
+                  Get Veylit, it’s free
+                </a>
+                <a className="pill-ghost" href={veylit.links[1].href} target="_blank" rel="noreferrer">
+                  Read the Swift source
+                </a>
+              </div>
+            </div>
+            <div className="vb-tile vb-scene">
+              <p className="vb-label">Try it: pick a live activity</p>
+              <NotchScene />
+            </div>
+            <div className="vb-tile vb-brew">
+              <p className="vb-label">Install with Homebrew</p>
+              <code>{BREW}</code>
+              <CopyText text={BREW} label="Copy command" className="copy-btn copy-dark" />
+            </div>
+            <div className="vb-tile vb-stat">
+              <p className="vb-big">~0%</p>
+              <p className="vb-label">CPU at rest. Native Swift, no Electron.</p>
+            </div>
+            <div className="vb-tile vb-stat vb-stat2">
+              <p className="vb-big">Mac → PC</p>
+              <p className="vb-label">Sends files to Windows over Nearby Sharing.</p>
+            </div>
+          </div>
+        </article>
+
+        {/* ---------- More I've built ---------- */}
+        <section className="more wrap" aria-labelledby="more-title">
+          <div className="section-head">
+            <h2 id="more-title" className="section-title">
+              More I’ve built <sup>{more.length}</sup>
+            </h2>
+            <p className="section-note">
+              Client sites, tools and experiments. And a hundred or so more repositories on{' '}
+              <a href={site.github} target="_blank" rel="noreferrer">
+                GitHub
+              </a>
+              .
+            </p>
+          </div>
+          <MoreRing items={more} />
+        </section>
+
+        {/* ---------- What I work on ---------- */}
         <section id="about" className="about wrap" aria-labelledby="about-title">
           <div className="section-head">
             <h2 id="about-title" className="section-title">
               What I work on
             </h2>
-            <p className="section-note">Four kinds of work, one person from design to deploy.</p>
+            <p className="section-note">Four kinds of work, one person from the first sketch to the deploy.</p>
           </div>
-          <div className="caps">
-            {capabilities.map((c, i) => (
-              <div key={c.title} className="cap">
-                <CapIcon name={c.icon} />
-                <h3>{c.title}</h3>
-                <p>{c.body}</p>
-                <p className="cap-tools">{c.tools}</p>
-              </div>
-            ))}
-          </div>
+          <LiveTiles />
+        </section>
 
+        {/* ---------- How I work ---------- */}
+        <section className="how wrap" aria-labelledby="how-title">
+          <Facts />
           <div className="story">
             <div className="story-copy">
-              <h3>How I work</h3>
+              <h2 id="how-title" className="story-title">
+                How I work
+              </h2>
               <p className="wordlight" data-wordlight>
                 {HOW.split(' ').map((w, i) => (
                   <span key={i} className="wl">
@@ -308,9 +304,9 @@ export default function Home() {
                   </span>
                 ))}
               </p>
-              <p>
-                I hold a BSc in Computer Science and Codecademy’s Full Stack Developer certificate. Most of my work
-                is remote, with people across time zones.
+              <p className="story-small">
+                I hold a BSc in Computer Science and Codecademy’s Full Stack Developer certificate. Most of my work is
+                remote, with people across time zones.
               </p>
               <div className="story-cta">
                 <WhatsAppButton label="Ask me anything on WhatsApp" hover="I read every message" size="sm" />
@@ -344,46 +340,56 @@ export default function Home() {
             <h2 id="contact-title" className="contact-title">
               Have something to build? Let’s talk.
             </h2>
-            <p className="contact-lede">Pick whatever’s easiest for you. Every message reaches me directly.</p>
-
-            <div className="ways">
-              <a className="way way-wa" href={site.whatsappHref} target="_blank" rel="noreferrer">
-                <span className="way-icon">
-                  <WhatsAppIcon size={26} />
-                </span>
-                <span className="way-title">Talk to Codesavan on WhatsApp</span>
-                <span className="way-body">The quickest way to reach me. Voice notes welcome.</span>
-                <span className="way-bubble" aria-hidden>
-                  Hi Codesavan, I’d like to build…
-                  <span className="typing">
-                    <i />
-                    <i />
-                    <i />
-                  </span>
-                </span>
-                <span className="way-meta">{site.whatsapp}</span>
-              </a>
-
-              <div className="way way-mail">
-                <span className="way-icon">
-                  <MailIcon size={24} />
-                </span>
-                <a className="way-title stretched" href={site.mailHref}>
-                  Send me your brief
-                </a>
-                <span className="way-body">Opens your mail app with a short brief ready to fill in.</span>
-                <span className="way-meta">{site.email}</span>
-                <CopyText text={site.email} label="Copy email" className="copy-btn copy-dark way-copy" />
+            <div className="contact-grid">
+              <div className="contact-brief">
+                <p className="contact-lede">
+                  Tap what you need and I’ll get a message that already says it. You send it, on WhatsApp or by email.
+                </p>
+                <BriefBuilder />
               </div>
-
-              <a className="way way-call" href={site.phoneHref}>
-                <span className="way-icon">
-                  <PhoneIcon size={24} />
-                </span>
-                <span className="way-title">Prefer to talk? Call me</span>
-                <span className="way-body">Happy to talk a project through on a quick call.</span>
-                <span className="way-meta">{site.phone}</span>
-              </a>
+              <div className="ways">
+                <a className="way way-wa" href={site.whatsappHref} target="_blank" rel="noreferrer">
+                  <span className="way-icon">
+                    <WhatsAppIcon size={24} />
+                  </span>
+                  <span className="way-text">
+                    <span className="way-title">Talk to Codesavan on WhatsApp</span>
+                    <span className="way-meta">{site.whatsapp}</span>
+                  </span>
+                </a>
+                <div className="way way-mail">
+                  <span className="way-icon">
+                    <MailIcon size={22} />
+                  </span>
+                  <span className="way-text">
+                    <a className="way-title stretched" href={site.mailHref}>
+                      Email me
+                    </a>
+                    <span className="way-meta">{site.email}</span>
+                  </span>
+                  <CopyText text={site.email} label="Copy" className="copy-btn copy-dark way-copy" />
+                </div>
+                <a className="way way-call" href={site.phoneHref}>
+                  <span className="way-icon">
+                    <PhoneIcon size={22} />
+                  </span>
+                  <span className="way-text">
+                    <span className="way-title">Call me</span>
+                    <span className="way-meta">{site.phone}</span>
+                  </span>
+                </a>
+                <div className="way way-links">
+                  <a href={site.github} target="_blank" rel="noreferrer">
+                    GitHub
+                  </a>
+                  <a href={site.linkedin} target="_blank" rel="noreferrer">
+                    LinkedIn
+                  </a>
+                  <a href={site.x} target="_blank" rel="noreferrer">
+                    X
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
           <p className="watermark" aria-hidden>
@@ -395,17 +401,9 @@ export default function Home() {
       <footer className="footer">
         <div className="wrap footer-in">
           <p>© {new Date().getFullYear()} Oseji Marvellous</p>
-          <nav aria-label="Elsewhere" className="footer-links">
-            <a href={site.github} target="_blank" rel="noreferrer">
-              GitHub
-            </a>
-            <a href={site.linkedin} target="_blank" rel="noreferrer">
-              LinkedIn
-            </a>
-            <a href={site.x} target="_blank" rel="noreferrer">
-              X
-            </a>
-          </nav>
+          <a href="#top" className="to-top">
+            Back to the top
+          </a>
         </div>
       </footer>
     </>

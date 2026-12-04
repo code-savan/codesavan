@@ -3,6 +3,10 @@ import { Island } from '@/components/site/Island';
 import { Motion } from '@/components/site/Motion';
 import { NotchScene } from '@/components/site/NotchScene';
 import { Reel } from '@/components/site/Reel';
+import { HeroName } from '@/components/site/HeroName';
+import { RoleSwap } from '@/components/site/RoleSwap';
+import { LiveStatus } from '@/components/site/LiveStatus';
+import { StackMarquee } from '@/components/site/StackMarquee';
 import { FloatingChat } from '@/components/site/FloatingChat';
 import { AuroraButton, WhatsAppButton } from '@/components/site/Buttons';
 import { CopyText, LocalTime, LoopVideo } from '@/components/site/Bits';
@@ -60,6 +64,9 @@ function Shot({ p, priority }: { p: Project; priority?: boolean }) {
   );
 }
 
+const HOW =
+  'I care about the parts people feel: how fast a page opens, how a button answers a tap, whether checkout works on a bad connection. I take a project from the first conversation to a deployed product, write the backend as carefully as the interface, and stay around to fix what real users find.';
+
 const BREW = 'brew install --cask code-savan/tap/veylit';
 
 export default function Home() {
@@ -97,19 +104,11 @@ export default function Home() {
               </svg>
             </p>
 
-            <div className="sel">
-              <h1 id="hero-title" className="name">
-                Codesavan
-                <span className="sr-only">, Oseji Marvellous, a full stack engineer for web, mobile and Mac</span>
-              </h1>
-              <i className="h tl" aria-hidden />
-              <i className="h tr" aria-hidden />
-              <i className="h bl" aria-hidden />
-              <i className="h br" aria-hidden />
-              <span className="sel-tag" aria-hidden>
-                Full stack engineer, 6 years
-              </span>
-            </div>
+            <HeroName />
+
+            <p className="role-line">
+              Full stack engineer building <RoleSwap />
+            </p>
 
             <div className="notes" aria-hidden>
               <p className="note n1">
@@ -121,6 +120,7 @@ export default function Home() {
               <p className="note n3">
                 Shipping <b>Veylit 2.2</b> for Mac
               </p>
+              <p className="notes-hint hand">psst, you can move these</p>
             </div>
 
             <div className="cursors" aria-hidden>
@@ -143,15 +143,18 @@ export default function Home() {
             </div>
 
             <p className="hero-lede">
-              I’m Oseji Marvellous. I design and build web apps, mobile apps and Mac software, from the first sketch to
-              launch day and the fixes after. Open to full-time remote roles, contracts and collaborations.
+              I’m Oseji Marvellous. For six years I’ve taken products from the first sketch to launch day and the
+              fixes after. Open to full-time remote roles, contracts and collaborations.
             </p>
             <div className="hero-actions">
               <AuroraButton href={site.mailHref}>Tell me what you’re building</AuroraButton>
               <WhatsAppButton />
             </div>
+            <LiveStatus />
           </div>
         </section>
+
+        <StackMarquee />
 
         {/* ---------- Reel ---------- */}
         <section className="reel-band" aria-label="A reel of my work">
@@ -167,7 +170,7 @@ export default function Home() {
         {/* ---------- Work ---------- */}
         <section id="work" className="work" aria-labelledby="work-title">
           <div className="wrap">
-            <div className="section-head" data-reveal>
+            <div className="section-head">
               <h2 id="work-title" className="section-title">
                 Selected work <sup>06</sup>
               </h2>
@@ -180,7 +183,7 @@ export default function Home() {
               <div className="vb-tile vb-video" data-reveal="shot">
                 <LoopVideo src={veylit.video!} poster={veylit.image} label="Veylit product film" />
               </div>
-              <div className="vb-tile vb-intro" data-reveal>
+              <div className="vb-tile vb-intro">
                 <Badge status={veylit.status} />
                 <h3 id="veylit-title" className="vb-name">
                   Veylit
@@ -196,20 +199,20 @@ export default function Home() {
                   </a>
                 </div>
               </div>
-              <div className="vb-tile vb-scene" data-reveal>
+              <div className="vb-tile vb-scene">
                 <p className="vb-label">Try it: pick a live activity</p>
                 <NotchScene />
               </div>
-              <div className="vb-tile vb-brew" data-reveal>
+              <div className="vb-tile vb-brew">
                 <p className="vb-label">Install with Homebrew</p>
                 <code>{BREW}</code>
                 <CopyText text={BREW} label="Copy command" className="copy-btn copy-dark" />
               </div>
-              <div className="vb-tile vb-stat" data-reveal>
+              <div className="vb-tile vb-stat">
                 <p className="vb-big">~0%</p>
                 <p className="vb-label">CPU at rest. Native Swift, no Electron.</p>
               </div>
-              <div className="vb-tile vb-stat vb-stat2" data-reveal>
+              <div className="vb-tile vb-stat vb-stat2">
                 <p className="vb-big">Mac → PC</p>
                 <p className="vb-label">Sends files to Windows over Nearby Sharing.</p>
               </div>
@@ -221,7 +224,7 @@ export default function Home() {
               {featured.map((p, i) => (
                 <li key={p.slug} className={`project${i % 2 ? ' flip' : ''}`}>
                   <Shot p={p} priority={i === 0} />
-                  <div className="project-text" data-reveal>
+                  <div className="project-text">
                     <Badge status={p.status} />
                     <h3 className="project-name">{p.name}</h3>
                     <p className="project-kind">
@@ -251,7 +254,7 @@ export default function Home() {
               ))}
             </ul>
 
-            <div className="more" data-reveal>
+            <div className="more">
               <h3 className="more-title">More I’ve built</h3>
               <ul className="more-list">
                 {more.map((m) => (
@@ -278,7 +281,7 @@ export default function Home() {
 
         {/* ---------- About ---------- */}
         <section id="about" className="about wrap" aria-labelledby="about-title">
-          <div className="section-head" data-reveal>
+          <div className="section-head">
             <h2 id="about-title" className="section-title">
               What I work on
             </h2>
@@ -286,7 +289,7 @@ export default function Home() {
           </div>
           <div className="caps">
             {capabilities.map((c, i) => (
-              <div key={c.title} className="cap" data-reveal style={{ transitionDelay: `${i * 70}ms` }}>
+              <div key={c.title} className="cap">
                 <CapIcon name={c.icon} />
                 <h3>{c.title}</h3>
                 <p>{c.body}</p>
@@ -296,13 +299,14 @@ export default function Home() {
           </div>
 
           <div className="story">
-            <div className="story-copy" data-reveal>
+            <div className="story-copy">
               <h3>How I work</h3>
-              <p>
-                I care about the parts people feel: how fast a page opens, how a button answers a tap, whether
-                checkout works on a bad connection. I take a project from the first conversation to a deployed
-                product, write the backend as carefully as the interface, and stay around to fix what real users
-                find.
+              <p className="wordlight" data-wordlight>
+                {HOW.split(' ').map((w, i) => (
+                  <span key={i} className="wl">
+                    {w}{' '}
+                  </span>
+                ))}
               </p>
               <p>
                 I hold a BSc in Computer Science and Codecademy’s Full Stack Developer certificate. Most of my work
@@ -337,13 +341,13 @@ export default function Home() {
             <p className="contact-status">
               <i aria-hidden /> Available for work. It’s <LocalTime /> here (GMT+1).
             </p>
-            <h2 id="contact-title" className="contact-title" data-reveal>
+            <h2 id="contact-title" className="contact-title">
               Have something to build? Let’s talk.
             </h2>
             <p className="contact-lede">Pick whatever’s easiest for you. Every message reaches me directly.</p>
 
             <div className="ways">
-              <a className="way way-wa" href={site.whatsappHref} target="_blank" rel="noreferrer" data-reveal>
+              <a className="way way-wa" href={site.whatsappHref} target="_blank" rel="noreferrer">
                 <span className="way-icon">
                   <WhatsAppIcon size={26} />
                 </span>
@@ -360,7 +364,7 @@ export default function Home() {
                 <span className="way-meta">{site.whatsapp}</span>
               </a>
 
-              <div className="way way-mail" data-reveal>
+              <div className="way way-mail">
                 <span className="way-icon">
                   <MailIcon size={24} />
                 </span>
@@ -372,7 +376,7 @@ export default function Home() {
                 <CopyText text={site.email} label="Copy email" className="copy-btn copy-dark way-copy" />
               </div>
 
-              <a className="way way-call" href={site.phoneHref} data-reveal>
+              <a className="way way-call" href={site.phoneHref}>
                 <span className="way-icon">
                   <PhoneIcon size={24} />
                 </span>

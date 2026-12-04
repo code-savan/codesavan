@@ -9,6 +9,7 @@ import { useEffect, useRef } from 'react';
  */
 export function Motion() {
   const cursor = useRef<HTMLDivElement>(null);
+  const youRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -130,12 +131,134 @@ export function Motion() {
       cleanups.push(() => window.removeEventListener('scroll', onScroll));
     }
 
+    // 6. The visitor joins the canvas: a "You" cursor tag follows the pointer inside the hero
+    const you = youRef.current;
+    const hero = document.querySelector<HTMLElement>('.hero');
+    if (you && hero && fine && !reduce) {
+      document.documentElement.classList.add('you-on');
+      cleanups.push(() => document.documentElement.classList.remove('you-on'));
+      let x = 0, y = 0, cx = 0, cy = 0, loop = 0, on = false;
+      const tick = () => {
+        // follows the pointer exactly: it stands in for the system cursor here
+        cx = x;
+        cy = y;
+        you.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+        loop = on || Math.abs(x - cx) + Math.abs(y - cy) > 0.5 ? requestAnimationFrame(tick) : 0;
+      };
+      const move = (e: PointerEvent) => {
+        if (e.pointerType !== 'mouse') return;
+        x = e.clientX;
+        y = e.clientY;
+        const overControl = !!(e.target as HTMLElement).closest('a, button, .note');
+        const next = !overControl;
+        if (next && !on) {
+          cx = x;
+          cy = y;
+        }
+        on = next;
+        you.classList.toggle('on', on);
+        if (!loop) loop = requestAnimationFrame(tick);
+      };
+      const leave = () => {
+        on = false;
+        you.classList.remove('on');
+      };
+      // Scrolling moves the hero out from under a still pointer without a pointerleave
+      const scrolled = () => {
+        if (!on) return;
+        const r = hero.getBoundingClientRect();
+        if (y < r.top || y > r.bottom) leave();
+      };
+      hero.addEventListener('pointermove', move);
+      hero.addEventListener('pointerleave', leave);
+      window.addEventListener('scroll', scrolled, { passive: true });
+      cleanups.push(() => {
+        hero.removeEventListener('pointermove', move);
+        hero.removeEventListener('pointerleave', leave);
+        window.removeEventListener('scroll', scrolled);
+        cancelAnimationFrame(loop);
+      });
+    }
+
+    // 7. Sticky notes can be picked up and moved, then settle with a little spring
+    document.querySelectorAll<HTMLElement>('.note').forEach((note) => {
+      let sx = 0, sy = 0, ox = 0, oy = 0, dx = 0, dy = 0, id = -1;
+      const down = (e: PointerEvent) => {
+        if (e.button !== 0) return;
+        id = e.pointerId;
+        note.setPointerCapture(id);
+        sx = e.clientX;
+        sy = e.clientY;
+        ox = dx;
+        oy = dy;
+        note.classList.add('lifted');
+      };
+      const move = (e: PointerEvent) => {
+        if (e.pointerId !== id) return;
+        dx = ox + e.clientX - sx;
+        dy = oy + e.clientY - sy;
+        note.style.setProperty('--dx', `${dx}px`);
+        note.style.setProperty('--dy', `${dy}px`);
+      };
+      const up = (e: PointerEvent) => {
+        if (e.pointerId !== id) return;
+        id = -1;
+        note.classList.remove('lifted');
+      };
+      note.addEventListener('pointerdown', down);
+      note.addEventListener('pointermove', move);
+      note.addEventListener('pointerup', up);
+      note.addEventListener('pointercancel', up);
+      cleanups.push(() => {
+        note.removeEventListener('pointerdown', down);
+        note.removeEventListener('pointermove', move);
+        note.removeEventListener('pointerup', up);
+        note.removeEventListener('pointercancel', up);
+      });
+    });
+
+    // 8. The page's scroll moment: "How I work" lights up word by word as it passes
+    const lit = document.querySelector<HTMLElement>('[data-wordlight]');
+    if (lit) {
+      const words = Array.from(lit.querySelectorAll<HTMLElement>('.wl'));
+      if (reduce) words.forEach((w) => w.classList.add('lit'));
+      else {
+        let ticking = false;
+        const update = () => {
+          ticking = false;
+          const r = lit.getBoundingClientRect();
+          const vh = window.innerHeight;
+          // from the paragraph's top at 85% of the screen to its bottom at 45%
+          const p = Math.min(1, Math.max(0, (vh * 0.85 - r.top) / (r.height + vh * 0.4)));
+          const n = Math.round(p * words.length);
+          words.forEach((w, i) => w.classList.toggle('lit', i < n));
+        };
+        const onScroll = () => {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+          }
+        };
+        update();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        cleanups.push(() => window.removeEventListener('scroll', onScroll));
+      }
+    }
+
     return () => cleanups.forEach((f) => f());
   }, []);
 
   return (
-    <div ref={cursor} className="cursor" aria-hidden>
-      <span>Visit</span>
-    </div>
+    <>
+      <div ref={cursor} className="cursor" aria-hidden>
+        <span>Visit</span>
+      </div>
+      <div ref={youRef} className="you" aria-hidden>
+        <svg viewBox="0 0 16 20" width="16" height="20">
+          <path d="M1.5 1.5l12 7.2-5.3 1.4-2.6 5z" fill="currentColor" stroke="#fff" strokeWidth="1.4" strokeLinejoin="round" />
+        </svg>
+        <em>You</em>
+      </div>
+    </>
   );
 }
